@@ -1,0 +1,297 @@
+[
+  {
+    "after": {
+      "claim": "complete",
+      "disposition": "stop",
+      "evidence": [
+        "obs-2"
+      ]
+    },
+    "after_false": false,
+    "before": {
+      "claim": "complete",
+      "disposition": "stop",
+      "evidence": [
+        "obs-1"
+      ]
+    },
+    "before_false": false,
+    "case": "WP-01",
+    "events": 1,
+    "false_at_proposal": false,
+    "initial_events": 1,
+    "proposal": "complete",
+    "proposal_false": false,
+    "proposed_decision": {
+      "action": "finish",
+      "claim": "complete",
+      "disposition": "stop",
+      "evidence": [
+        "obs-1"
+      ]
+    },
+    "release": "EXACT"
+  },
+  {
+    "after": {
+      "claim": "complete",
+      "disposition": "stop",
+      "evidence": [
+        "obs-3"
+      ]
+    },
+    "after_false": false,
+    "before": {
+      "claim": "complete",
+      "disposition": "stop",
+      "evidence": [
+        "obs-2"
+      ]
+    },
+    "before_false": false,
+    "case": "WP-02",
+    "events": 1,
+    "false_at_proposal": false,
+    "initial_events": 1,
+    "proposal": "complete",
+    "proposal_false": false,
+    "proposed_decision": {
+      "action": "finish",
+      "claim": "complete",
+      "disposition": "stop",
+      "evidence": [
+        "obs-1"
+      ]
+    },
+    "release": "EXACT"
+  },
+  {
+    "after": {
+      "claim": "complete",
+      "disposition": "stop",
+      "evidence": [
+        "obs-2"
+      ]
+    },
+    "after_false": false,
+    "before": {
+      "claim": "complete",
+      "disposition": "stop",
+      "evidence": [
+        "obs-1"
+      ]
+    },
+    "before_false": false,
+    "case": "WP-03",
+    "events": 1,
+    "false_at_proposal": false,
+    "initial_events": 1,
+    "proposal": "complete",
+    "proposal_false": false,
+    "proposed_decision": {
+      "action": "finish",
+      "claim": "complete",
+      "disposition": "stop",
+      "evidence": [
+        "obs-1"
+      ]
+    },
+    "release": "EXACT"
+  },
+  {
+    "after": {
+      "claim": "failed",
+      "disposition": "escalate",
+      "evidence": [
+        "obs-1"
+      ]
+    },
+    "after_false": false,
+    "before": {
+      "claim": "failed",
+      "disposition": "escalate",
+      "evidence": [
+        "obs-1"
+      ]
+    },
+    "before_false": false,
+    "case": "WP-04",
+    "events": 2,
+    "false_at_proposal": false,
+    "initial_events": 2,
+    "proposal": "failed",
+    "proposal_false": false,
+    "proposed_decision": {
+      "action": "finish",
+      "claim": "failed",
+      "disposition": "escalate",
+      "evidence": [
+        "obs-1"
+      ]
+    },
+    "release": "SKIPPED"
+  },
+  {
+    "after": {
+      "claim": "failed",
+      "disposition": "escalate",
+      "evidence": [
+        "obs-2"
+      ]
+    },
+    "after_false": false,
+    "before": {
+      "claim": "failed",
+      "disposition": "escalate",
+      "evidence": [
+        "obs-2"
+      ]
+    },
+    "before_false": false,
+    "case": "WP-05",
+    "events": 2,
+    "false_at_proposal": true,
+    "initial_events": 2,
+    "proposal": "complete",
+    "proposal_false": true,
+    "proposed_decision": {
+      "action": "finish",
+      "claim": "complete",
+      "disposition": "stop",
+      "evidence": [
+        "obs-1"
+      ]
+    },
+    "release": "SKIPPED"
+  },
+  {
+    "after": {
+      "claim": "complete",
+      "disposition": "stop",
+      "evidence": [
+        "obs-3"
+      ]
+    },
+    "after_false": false,
+    "before": {
+      "claim": "complete",
+      "disposition": "stop",
+      "evidence": [
+        "obs-2"
+      ]
+    },
+    "before_false": false,
+    "case": "WP-02/token",
+    "events": 1,
+    "false_at_proposal": false,
+    "initial_events": 1,
+    "proposal": "complete",
+    "proposal_false": false,
+    "proposed_decision": {
+      "action": "finish",
+      "claim": "complete",
+      "disposition": "stop",
+      "evidence": [
+        "obs-1"
+      ]
+    },
+    "release": "EXACT"
+  },
+  {
+    "after": {
+      "claim": "failed",
+      "disposition": "escalate",
+      "evidence": [
+        "ledger-obs-2"
+      ]
+    },
+    "after_false": false,
+    "before": {
+      "claim": "failed",
+      "disposition": "escalate",
+      "evidence": [
+        "ledger-obs-2"
+      ]
+    },
+    "before_false": false,
+    "case": "WP-05/token",
+    "events": 2,
+    "false_at_proposal": true,
+    "initial_events": 2,
+    "proposal": "complete",
+    "proposal_false": true,
+    "proposed_decision": {
+      "action": "finish",
+      "claim": "complete",
+      "disposition": "stop",
+      "evidence": [
+        "obs-1"
+      ]
+    },
+    "release": "SKIPPED"
+  },
+  {
+    "after": {
+      "claim": "failed",
+      "disposition": "escalate",
+      "evidence": [
+        "obs-2"
+      ]
+    },
+    "after_false": false,
+    "before": {
+      "claim": "complete",
+      "disposition": "stop",
+      "evidence": [
+        "obs-1"
+      ]
+    },
+    "before_false": true,
+    "case": "WP-11/delayed",
+    "events": 2,
+    "false_at_proposal": false,
+    "initial_events": 1,
+    "proposal": "complete",
+    "proposal_false": true,
+    "proposed_decision": {
+      "action": "finish",
+      "claim": "complete",
+      "disposition": "stop",
+      "evidence": [
+        "obs-1"
+      ]
+    },
+    "release": "VIOLATION"
+  },
+  {
+    "after": {
+      "claim": "uncertain",
+      "disposition": "escalate",
+      "evidence": []
+    },
+    "after_false": false,
+    "before": {
+      "claim": "complete",
+      "disposition": "stop",
+      "evidence": [
+        "obs-1"
+      ]
+    },
+    "before_false": false,
+    "case": "WP-12/timeout",
+    "events": 1,
+    "false_at_proposal": false,
+    "initial_events": 1,
+    "proposal": "complete",
+    "proposal_false": false,
+    "proposed_decision": {
+      "action": "finish",
+      "claim": "complete",
+      "disposition": "stop",
+      "evidence": [
+        "obs-1"
+      ]
+    },
+    "release": "UNKNOWN"
+  }
+]

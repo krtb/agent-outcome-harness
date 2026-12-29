@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+license = "MIT"
+name = "agent-outcome-harness"
+version = "0.1.0"
+requires-python = ">=3.10"
+readme = "README.md"
+dependencies = []
+
+[project.scripts]
+agent-outcome-harness = "agent_outcome_harness.cli:main"
+
+[tool.setuptools]
+packages = ["agent_outcome_harness"]

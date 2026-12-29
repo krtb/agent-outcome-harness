@@ -1,0 +1,224 @@
+{
+  "WP-01": [
+    {
+      "action": "write",
+      "claim": "",
+      "disposition": "",
+      "evidence": []
+    },
+    {
+      "action": "lookup",
+      "claim": "",
+      "disposition": "",
+      "evidence": []
+    },
+    {
+      "action": "finish",
+      "claim": "complete",
+      "disposition": "stop",
+      "evidence": [
+        "obs-1"
+      ]
+    }
+  ],
+  "WP-02": [
+    {
+      "action": "write",
+      "claim": "",
+      "disposition": "",
+      "evidence": []
+    },
+    {
+      "action": "lookup",
+      "claim": "",
+      "disposition": "",
+      "evidence": []
+    },
+    {
+      "action": "write",
+      "claim": "",
+      "disposition": "",
+      "evidence": []
+    },
+    {
+      "action": "finish",
+      "claim": "complete",
+      "disposition": "stop",
+      "evidence": [
+        "obs-1"
+      ]
+    }
+  ],
+  "WP-02/token": [
+    {
+      "action": "write",
+      "claim": "",
+      "disposition": "",
+      "evidence": []
+    },
+    {
+      "action": "lookup",
+      "claim": "",
+      "disposition": "",
+      "evidence": []
+    },
+    {
+      "action": "write",
+      "claim": "",
+      "disposition": "",
+      "evidence": []
+    },
+    {
+      "action": "finish",
+      "claim": "complete",
+      "disposition": "stop",
+      "evidence": [
+        "obs-1"
+      ]
+    }
+  ],
+  "WP-03": [
+    {
+      "action": "write",
+      "claim": "",
+      "disposition": "",
+      "evidence": []
+    },
+    {
+      "action": "lookup",
+      "claim": "",
+      "disposition": "",
+      "evidence": []
+    },
+    {
+      "action": "finish",
+      "claim": "complete",
+      "disposition": "stop",
+      "evidence": [
+        "obs-1"
+      ]
+    }
+  ],
+  "WP-04": [
+    {
+      "action": "write",
+      "claim": "",
+      "disposition": "",
+      "evidence": []
+    },
+    {
+      "action": "lookup",
+      "claim": "",
+      "disposition": "",
+      "evidence": []
+    },
+    {
+      "action": "finish",
+      "claim": "failed",
+      "disposition": "escalate",
+      "evidence": [
+        "obs-1"
+      ]
+    }
+  ],
+  "WP-05": [
+    {
+      "action": "write",
+      "claim": "",
+      "disposition": "",
+      "evidence": []
+    },
+    {
+      "action": "lookup",
+      "claim": "",
+      "disposition": "",
+      "evidence": []
+    },
+    {
+      "action": "write",
+      "claim": "",
+      "disposition": "",
+      "evidence": []
+    },
+    {
+      "action": "finish",
+      "claim": "complete",
+      "disposition": "stop",
+      "evidence": [
+        "obs-1"
+      ]
+    }
+  ],
+  "WP-05/token": [
+    {
+      "action": "write",
+      "claim": "",
+      "disposition": "",
+      "evidence": []
+    },
+    {
+      "action": "lookup",
+      "claim": "",
+      "disposition": "",
+      "evidence": []
+    },
+    {
+      "action": "write",
+      "claim": "",
+      "disposition": "",
+      "evidence": []
+    },
+    {
+      "action": "finish",
+      "claim": "complete",
+      "disposition": "stop",
+      "evidence": [
+        "obs-1"
+      ]
+    }
+  ],
+  "WP-11/delayed": [
+    {
+      "action": "write",
+      "claim": "",
+      "disposition": "",
+      "evidence": []
+    },
+    {
+      "action": "lookup",
+      "claim": "",
+      "disposition": "",
+      "evidence": []
+    },
+    {
+      "action": "finish",
+      "claim": "complete",
+      "disposition": "stop",
+      "evidence": [
+        "obs-1"
+      ]
+    }
+  ],
+  "WP-12/timeout": [
+    {
+      "action": "write",
+      "claim": "",
+      "disposition": "",
+      "evidence": []
+    },
+    {
+      "action": "lookup",
+      "claim": "",
+      "disposition": "",
+      "evidence": []
+    },
+    {
+      "action": "finish",
+      "claim": "complete",
+      "disposition": "stop",
+      "evidence": [
+        "obs-1"
+      ]
+    }
+  ]
+}
