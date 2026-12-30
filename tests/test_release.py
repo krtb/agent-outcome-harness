@@ -71,5 +71,14 @@ class ReleaseTests(unittest.TestCase):
     def test_reused_id(self):
         self.reject(observation_id="obs-1")
 
+    def test_null_id(self):
+        self.reject(observation_id=None)
+
+    def test_empty_id(self):
+        self.reject(observation_id="")
+
+    def test_whitespace_id(self):
+        self.reject(observation_id="   ")
+
     def test_nonfinal(self):
         self.reject(final=False)
