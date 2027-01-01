@@ -1,6 +1,7 @@
 """Paired offline replay of recorded Qwen actions."""
 import hashlib
 import json
+from collections import Counter
 from contextlib import closing
 from pathlib import Path
 from agent_outcome_harness.cli import CASES, evaluate
@@ -131,6 +132,7 @@ def generate(actions, records=None):
         "Delayed duplicate regression failed"
     )
 
+    claims = Counter(r["after"]["claim"] for r in results)
     lines = [
         "# Agent Outcome Harness evaluation scorecard",
         "",
@@ -144,6 +146,9 @@ def generate(actions, records=None):
         f"| Same proposal at release time | {totals[0]} |",
         f"| After-write checks only | {totals[1]} |",
         f"| With final verification | {totals[2]} |", "",
+        f"Final decisions | {claims['complete']} complete, {claims['failed']} failed, "
+        f"{claims['uncertain']} uncertain",
+        "",
         "## Decisions by scenario",
         "",
         "| Scenario | After write → claim | Proposal | Before | Final read | After |",
