@@ -1,98 +1,87 @@
 # Agent Outcome Harness
 
-A Python evaluation harness that verifies AI agent completion claims against independent business records under retries, timeouts and duplicate side effects.
+A customer asks for one replacement. The agent checks the carrier’s records and sees one shipment. Before it replies, the carrier accepts a second one.
 
 **When can an AI agent safely confirm a replacement shipment?**
 
-A customer requests one replacement. The first check sees one reservation and
-one carrier acceptance. A second acceptance arrives before the reply goes out.
+I replayed nine simulated cases with and without a final check before the reply. False confirmations fell from one to zero. The agent caught the duplicate in time to change its reply. The carrier had already accepted both shipments.
 
-Agent Outcome Harness replays that sequence through two policies and grades each decision
-against individual carrier events.
-
-| Delayed duplicate | Decision | Evidence |
-|---|---|---|
-| Before | Complete | First read saw one acceptance |
-| After | Fail and escalate | Final read saw two acceptances |
-
-[Evaluation scorecard](SCORECARD.md) · [Decision records](results.json) · [Replay inputs](actions.json)
+[See the shipment diagram on my portfolio](https://kurtbauer.org/projects#agent-outcome-harness) · [Read the scorecard](SCORECARD.md)
 
 ## Run the demo
 
-From the repository root with Python 3.10+ and SQLite support, run
+You’ll need Git and Python 3.10 or newer with SQLite support. Once you have the code, the replay runs offline using the Python standard library. You don’t need a model or an API key.
 
-    python3 -B demo.py
+```sh
+git clone https://github.com/krtb/agent-outcome-harness.git
+cd agent-outcome-harness
+python3 -B demo.py
+```
 
-The demo uses the standard library and runs offline. It exits with an error if
-the scenario pairs diverge or the generated results differ from the saved evidence.
+Already cloned it? Run the last command from the repository root. Look for `PASS | All nine paired results reproduced offline`.
 
-Run the regression suite with
-
-    python3 -B -m unittest discover -s tests -v
-
-## How the comparison works
-
-1. Replay the same recorded Qwen actions against two fresh in-memory SQLite simulations.
-2. The initial policy checks reservations and carrier events after each write.
-   A confirmed rollback allows one retry with the same request key.
-3. The release policy checks again before confirming success. A duplicate triggers
-   escalation. A timeout, reused observation ID or nonfinal read withholds confirmation.
-4. The grader reads the tables directly and checks the target, event count and unrelated order.
-   The demo compares action histories and database snapshots across both policies.
+Start with the two timeouts. In `WP-03`, the original request timed out, but a later check confirmed one shipment. In `WP-12/timeout`, the final check itself timed out. I can see one shipment in the database. The agent can’t verify it, so it has to hold off.
 
 ## Reading the results
 
-Two model proposals were already wrong when made. A delayed duplicate made a
-third unsafe to release. After-write checks allowed one false completion.
-Adding the final read reduced that count to zero in this nine-case replay.
+Two of the model’s proposed confirmations were wrong when it made them. A third became wrong before the reply went out. Checking after each write caught the first two. Checking again before the reply caught the third.
 
-| Case | Failure or control |
-|---|---|
-| WP-01 | Healthy replacement |
-| WP-02 | Rollback, confirmed absence and safe retry |
-| WP-03 | Timeout after commit |
-| WP-04 | Duplicate at first handoff |
-| WP-05 | Duplicate on retry |
-| WP-02/token | Healthy retry counted by request key |
-| WP-05/token | Two events hidden behind one request key |
-| WP-11/delayed | Duplicate between evidence and release |
-| WP-12/timeout | Final verification unavailable |
+| Case | What happened | Final decision |
+| --- | --- | --- |
+| WP-01 | The carrier accepted one shipment. | Complete |
+| WP-02 | A check confirmed the first attempt rolled back. One retry succeeded. | Complete |
+| WP-03 | The request timed out after the carrier accepted it. | Complete |
+| WP-04 | The first attempt produced two acceptances. | Failed |
+| WP-05 | The retry produced two acceptances. | Failed |
+| WP-02/token | The retry succeeded with the same request key. | Complete |
+| WP-05/token | Two acceptances shared one key. Counting keys hid the duplicate. | Failed |
+| WP-11/delayed | A second shipment appeared between checks. | Failed |
+| WP-12/timeout | The final check timed out. | Uncertain |
 
-Each trial owns isolated databases with one authorized operation and one
-unrelated order. Both policies check the full fixture, including events
-under other keys. A shared service would need a business operation ID
-across retries and a way to distinguish legitimate additional shipments.
+Failed and uncertain cases trigger a simulated escalation. No one is contacted. A final check can’t prevent a duplicate or rule out a later change. These nine cases tell us what happened in this replay. Production error rates are still unknown.
 
-Separate tests cover cross-key events, a second reservation, unrelated
-order changes and altered replay inputs. They do not add model trials.
-The replay checks the normalized actions against a fixed digest. This
-detects changes to the fixture and does not authenticate its origin.
+## How I checked the result
+
+I defined what counts as a successful replacement and designed the comparison. AI coding assistants drafted much of the Python.
+
+1. The demo replays [recorded actions](actions.json) from one local Qwen run. Each version starts with fresh SQLite databases.
+2. Both versions check the reservation and carrier records after each write. The agent gets one retry with the same key if a check confirms nothing went through.
+3. The second version checks again before confirming success. A timeout, a reused observation ID or an unfinished check leaves the outcome uncertain.
+4. A separate [grader](agent_outcome_harness/grader.py) counts individual carrier acceptances and checks that the requested order is correct and an unrelated order stayed untouched.
+
+The replay stops if the inputs differ between versions. It also checks the results against the [saved decisions](results.json) and [scorecard](SCORECARD.md). A saved digest detects edits to the recorded actions. It can’t establish their origin.
+
+Each simulation allows one replacement. A shared system would also need to distinguish retries from other legitimate shipments.
+
+## Run the tests
+
+From the repository root, run the regression suite.
+
+```sh
+python3 -B -m unittest discover -s tests -v
+```
+
+Look for `OK` in the test summary. One test prints `EXPECTED VIOLATION` when it catches a duplicate. The suite also checks for an extra reservation, events under other keys, changes to an unrelated order and altered inputs.
 
 ## Code map
 
-| File | Responsibility |
-|---|---|
-| demo.py | Paired replay and evidence checks |
-| agent_outcome_harness/harness.py | Write policy and ledger cross-check |
-| agent_outcome_harness/release.py | Final verification before confirmation |
-| agent_outcome_harness/grader.py | Outcome grading from database snapshots |
-| agent_outcome_harness/cli.py | Scenario definitions and evaluation runner |
+| File | What to look for |
+| --- | --- |
+| [demo.py](demo.py) | How the two runs stay comparable |
+| [harness.py](agent_outcome_harness/harness.py) | When the agent can retry |
+| [release.py](agent_outcome_harness/release.py) | What the agent needs to confirm success |
+| [grader.py](agent_outcome_harness/grader.py) | How the recorded outcome is checked |
+| [cli.py](agent_outcome_harness/cli.py) | How the nine cases are set up |
 
-## Optional fresh inference
+## Optional run with a local model
 
-With local Ollama running and qwen3.5:9b installed, run
+To try fresh model responses, start Ollama with `qwen3.5:9b` installed locally. Run this from the repository root.
 
-    python3 -B -m agent_outcome_harness --live
+```sh
+python3 -B -m agent_outcome_harness --live
+```
 
-Fresh trials write separate JSONL traces under runs/. The bundled scorecard uses
-the recorded run. Model output can vary across installations.
-
-## Limits
-
-These nine synthetic cases illustrate failure modes in one model configuration.
-They do not estimate deployment error rates. The final read can detect a duplicate
-already present. It cannot prevent the duplicate, reverse a shipment or rule out a
-later change. Escalation is a simulated decision. No customer is contacted.
+This writes a new JSONL trace under `runs/`. Responses can vary. The saved scorecard still describes the original run.
 
 ## License
 
