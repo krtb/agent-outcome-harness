@@ -12,6 +12,8 @@ Run live-32f34822cc used seed 42 and temperature 0. Each case starts with fresh 
 | After-write checks only | 1 |
 | With final verification | 0 |
 
+Final decisions | 4 complete, 4 failed, 1 uncertain
+
 ## Decisions by scenario
 
 | Scenario | After write → claim | Proposal | Before | Final read | After |

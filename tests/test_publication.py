@@ -105,13 +105,14 @@ class PublicationTests(unittest.TestCase):
             demo.generate(actions)
 
     def test_timing(self):
-        _, data = demo.generate(
+        card, data = demo.generate(
             json.loads((ROOT/"actions.json").read_text())
         )
 
         rows = json.loads(data)
 
         self.assertEqual(len(rows), 9)
+        self.assertIn("Final decisions | 4 complete, 4 failed, 1 uncertain", card)
 
         self.assertEqual(
             [
